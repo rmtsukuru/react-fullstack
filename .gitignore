@@ -1,0 +1,6 @@
+node_modules/
+package-lock.json
+*/node_momdules/
+*/package-lock.json
+backend/data/*.sqlite3
+frontend/dist
