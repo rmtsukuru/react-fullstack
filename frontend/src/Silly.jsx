@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 function Silly() {
     const [text, setText] = useState("hehe");
+    // TODO add localstorage persistence here
     return (
         <section>
             <p>{text}</p>

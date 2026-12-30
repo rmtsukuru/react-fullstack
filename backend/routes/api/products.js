@@ -42,7 +42,29 @@ async function getProduct(req, res) {
 }
 
 async function updateProduct(req, res) {
-  // TODO implement this
+  try {
+    const [updated] = await Product.update(req.body, {where: {id: req.params.id}});
+    const product = await Product.findByPk(req.params.id);
+    if (updated) {
+      res.status(200).json({
+        success: true,
+        message: `Product #{product.name} updated successfully`,
+        result: product,
+      });
+    } else {
+      res.status(400).json({
+        success: false,
+        message: "Invalid request, product not updated successfully",
+        error: "IDK, check that you didn't miss a required field maybe?",
+      });
+    }
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Error updating product",
+      error: error.message,
+    });
+  }
 }
 
 async function deleteProduct(req, res) {
