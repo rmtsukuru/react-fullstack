@@ -6,11 +6,10 @@ async function fetchProducts() {
     return data.result.rows;
 }
 
-async function updateProduct(product) {
+async function updateProduct(id, product) {
     console.log(JSON.stringify(product));
-    const options = { body: JSON.stringify(product), method: 'PUT' };
-    options.headers = { "Content-Type": "application/json" };
-    const response = await fetch(`/api/v1/products/${product.id}`, options);
+    const options = { body: product, method: 'PUT' };
+    const response = await fetch(`/api/v1/products/${id}`, options);
     const results = await response.json();
     return results;
 }
@@ -35,11 +34,10 @@ function Products() {
         setIsEditing(true);
     };
 
-    const handleSubmit = async (product) => {
+    const handleSubmit = async (id, product) => {
         const newProduct = await updateProduct(product);
-        // setCurrentProduct(newProduct);
+        setCurrentProduct(newProduct);
         setIsEditing(false);
-        loadProducts();
     };
 
     const handleInputChange = (product) => {
@@ -86,7 +84,7 @@ function Products() {
                             onChange={e => handleInputChange({...currentProduct, price: e.target.value})}
                         />
                     </div>
-                    <button type="submit" onClick={() => handleSubmit(currentProduct)}>Submit</button>
+                    <button type="submit" onClick={() => handleSubmit(currentProduct.id, currentProduct)}>Submit</button>
                 </main>
                 <footer>
                     <button onClick={closeEditModal}>Close</button>
